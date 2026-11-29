@@ -123,6 +123,12 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
   }
   .card-tag.custom-tag { background: var(--accent); color: white; }
   .card-tag.edited-tag { background: var(--info); color: white; }
+  .season-chips { display: flex; flex-wrap: wrap; gap: 4px; margin: 2px 0 6px; }
+  .season-chip { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 10px; font-weight: 700; color: #8A5A00; background: #FFF3D6; border: 1px solid #F5D68A; }
+  .season-chip.pick { cursor: pointer; padding: 5px 10px; font-size: 12px; margin: 0 6px 6px 0; background: #fff; color: #666; border: 1px solid #ddd; border-radius: 16px; font-weight: 600; }
+  .season-chip.pick.on { background: #D35400; color: #fff; border-color: #D35400; }
+  .cat-btn.season-toggle { border-color: #F39C12; }
+  .cat-btn.season-toggle.active { background: #F39C12; color: #fff; border-color: #F39C12; }
   .card-body { padding: 12px 14px 14px; }
   .card-title { font-size: 14.5px; font-weight: 700; margin-bottom: 3px; line-height: 1.3; }
   .card-title-cn { font-size: 11.5px; color: var(--text-light); font-weight: 400; margin-bottom: 8px; }
@@ -3303,6 +3309,11 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
         <label>🎬 视频链接 / Video Link</label>
         <input type="text" id="formVideo" placeholder="https://youtu.be/xxxx 或 https://drive.google.com/file/d/xxxx/view">
         <div style="font-size:11px;color:#999;margin-top:4px;">粘贴 YouTube（不公开）/ Google Drive / MP4 链接即可，视频文件不用放进系统</div>
+      </div>
+      <div class="form-group">
+        <label>🍂 季节性 / Seasons</label>
+        <div id="seasonChips" class="season-chips"></div>
+        <div style="font-size:11px;color:#999;">可多选；不选 = 全年 / Leave empty = all year</div>
       </div>
       <div class="form-group">
         <label data-i18n="ingredients">Ingredients</label>
@@ -15708,8 +15719,70 @@ const TOP10_DEFAULT = ["b3", "b8", "b13", "b10", "b32", "b9", "b11", "b47", "b4"
 
 const STORAGE_KEY = 'recipe_sop_store_v3';
 
+// ========== Seasonal tags ==========
+const SEASON_OPTIONS = [
+  {id:'spring', zh:'春', en:'Spring', icon:'🌸'},
+  {id:'summer', zh:'夏', en:'Summer', icon:'☀️'},
+  {id:'autumn', zh:'秋', en:'Autumn', icon:'🍂'},
+  {id:'winter', zh:'冬', en:'Winter', icon:'❄️'},
+  {id:'festive', zh:'节庆', en:'Festive', icon:'🎉'}
+];
+function currentSeasonId(){
+  const m = new Date().getMonth() + 1;
+  if (m >= 3 && m <= 5) return 'spring';
+  if (m >= 6 && m <= 8) return 'summer';
+  if (m >= 9 && m <= 11) return 'autumn';
+  return 'winter';
+}
+function getRecipeSeasons(r){
+  return (r && Array.isArray(r.seasons)) ? r.seasons : [];
+}
+function seasonChipHtml(id){
+  const o = SEASON_OPTIONS.find(x => x.id === id);
+  if (!o) return '';
+  return `<span class="season-chip">${o.icon} ${currentLang === 'zh' ? o.zh : o.en}</span>`;
+}
+function seasonPlainText(r){
+  const ids = getRecipeSeasons(r);
+  if (!ids.length) return currentLang === 'zh' ? '全年' : 'All year';
+  return ids.map(id => {
+    const o = SEASON_OPTIONS.find(x => x.id === id);
+    return o ? (currentLang === 'zh' ? o.zh : o.en) : id;
+  }).join(' / ');
+}
+function recipeMatchesSeasonFilter(r){
+  if (!seasonFilterOn) return true;
+  const ids = getRecipeSeasons(r);
+  if (!ids.length) return true;
+  return ids.indexOf(currentSeasonId()) >= 0 || ids.indexOf('festive') >= 0;
+}
+function toggleSeasonFilter(){
+  seasonFilterOn = !seasonFilterOn;
+  renderCategories();
+  renderGrid();
+}
+function seasonChipPickerHtml(selected){
+  selected = selected || [];
+  return SEASON_OPTIONS.map(o => `<span class="season-chip pick${selected.indexOf(o.id) >= 0 ? ' on' : ''}" data-season="${o.id}" onclick="toggleSeasonPick(this)">${o.icon} ${o.zh} / ${o.en}</span>`).join('');
+}
+function toggleSeasonPick(el){
+  el.classList.toggle('on');
+}
+function loadSeasonPicker(ids){
+  const box = document.getElementById('seasonChips');
+  if (!box) return;
+  box.innerHTML = seasonChipPickerHtml(ids || []);
+}
+function readSeasonPicker(){
+  const box = document.getElementById('seasonChips');
+  if (!box) return [];
+  return Array.from(box.querySelectorAll('.season-chip.on')).map(e => e.dataset.season);
+}
+
+
 // ========== State ==========
 let currentCategory = 'top10';
+let seasonFilterOn = false;
 let currentRecipe = null;
 let editingRecipeId = null;
 let store = loadStore();
@@ -15848,6 +15921,7 @@ function renderCategories() {
       ${cat.icon} ${displayName} <span class="count">${count}</span>
     </button>`;
   });
+  html += `<button class="cat-btn season-toggle ${seasonFilterOn ? 'active' : ''}" title="${currentLang === 'zh' ? '只看当前季节（未标季节按全年显示）' : 'Show only the current season (untagged = all year)'}" onclick="toggleSeasonFilter()">🍂 ${currentLang === 'zh' ? '当季' : 'In Season'}</button>`;
   html += `<button class="cat-add-btn" onclick="openCatModal()">+ ${currentLang === 'zh' ? '分类' : 'Category'}</button>`;
   bar.innerHTML = html;
 }
@@ -15871,6 +15945,8 @@ function renderGrid() {
     recipes = recipes.filter(r => r.category === currentCategory);
   }
   
+  recipes = recipes.filter(recipeMatchesSeasonFilter);
+
   if (search) {
     recipes = recipes.filter(r => 
       r.name.toLowerCase().includes(search) ||
@@ -15900,6 +15976,7 @@ function renderGrid() {
       </div>
       <div class="card-body">
         <div class="card-title">${translateRecipeName(r.name)}</div>
+        ${getRecipeSeasons(r).length ? `<div class="season-chips">${getRecipeSeasons(r).map(seasonChipHtml).join('')}</div>` : ''}
         <div class="card-meta">
           <span>⏱️ ${r.prepTime + r.cookTime}${t('min')}</span>
           <span>🍽️ ${r.ingredients.length} ${t('items')}</span>
@@ -15966,7 +16043,7 @@ function openDetail(id) {
   currentRecipe = r;
   
   document.getElementById('detailTitle').textContent = translateRecipeName(r.name);
-  document.getElementById('detailSubtitle').textContent = `${getCategoryName(r.category)} • ${r.yield} ${r.yield > 1 ? t('servings') : t('serving')}`;
+  document.getElementById('detailSubtitle').textContent = `${getCategoryName(r.category)} • 🍂 ${seasonPlainText(r)} • ${r.yield} ${r.yield > 1 ? t('servings') : t('serving')}`;
   
   const body = document.getElementById('detailBody');
   let html = '';
@@ -16187,7 +16264,7 @@ function printSOP() {
     <body>
       ${r.coverImage ? `<div class="print-cover"><img src="${r.coverImage}" alt="${r.name}"></div>` : ''}
       <div class="print-title">${r.name}</div>
-      <div class="print-subtitle">${getCategoryName(r.category)} • ${r.yield} serving(s)</div>
+      <div class="print-subtitle">${getCategoryName(r.category)} • ${getRecipeSeasons(r).length ? 'Season: ' + seasonPlainText(r) + ' • ' : ''}${r.yield} serving(s)</div>
       ${r.video ? `<div class="print-video"><div class="print-video-qr">${qrSvg}</div><div class="print-video-text">🎬 Video<br><span>${r.video}</span></div></div>` : ''}
       
       <div class="print-section">
@@ -16243,6 +16320,7 @@ function openAddForm() {
   document.getElementById('formPrepTime').value = 10;
   document.getElementById('formCookTime').value = 15;
   document.getElementById('formVideo').value = '';
+  loadSeasonPicker([]);
   
   // Populate category select
   const catSelect = document.getElementById('formCategory');
@@ -16280,6 +16358,7 @@ function editRecipe(id) {
   document.getElementById('formPrepTime').value = r.prepTime;
   document.getElementById('formCookTime').value = r.cookTime;
   document.getElementById('formVideo').value = r.video || '';
+  loadSeasonPicker(getRecipeSeasons(r));
   
   const catSelect = document.getElementById('formCategory');
   catSelect.innerHTML = getAllCategories().filter(c => c.id !== 'all' && c.id !== 'top10').map(c => 
@@ -16542,6 +16621,7 @@ function saveRecipe() {
     prepTime: parseInt(document.getElementById('formPrepTime').value) || 0,
     cookTime: parseInt(document.getElementById('formCookTime').value) || 0,
     video: (document.getElementById('formVideo').value || '').trim(),
+    seasons: readSeasonPicker(),
     ingredients: ingredients,
     steps: steps
   };
@@ -17002,7 +17082,7 @@ function exportToExcel(recipes) {
       data[2][3] = translateRecipeName(r.name);
       merges.push({ s: { r: 2, c: 3 }, e: { r: 2, c: 5 } });
       // Row 3: Category + Yield
-      data[3][3] = `Category: ${catName}`;
+      data[3][3] = `Category: ${catName}` + `  |  Season: ${seasonPlainText(r)}`;
       data[3][5] = `Yield: ${r.yield}`;
       // Row 4: Times
       data[4][3] = `Prep: ${r.prepTime} min`;
