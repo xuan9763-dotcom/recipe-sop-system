@@ -921,6 +921,19 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
 </style>
 <style type="text/css">[data-sonner-toaster][dir=ltr],html[dir=ltr]{--toast-icon-margin-start:-3px;--toast-icon-margin-end:4px;--toast-svg-margin-start:-1px;--toast-svg-margin-end:0px;--toast-button-margin-start:auto;--toast-button-margin-end:0;--toast-close-button-start:0;--toast-close-button-end:unset;--toast-close-button-transform:translate(-35%, -35%)}[data-sonner-toaster][dir=rtl],html[dir=rtl]{--toast-icon-margin-start:4px;--toast-icon-margin-end:-3px;--toast-svg-margin-start:0px;--toast-svg-margin-end:-1px;--toast-button-margin-start:0;--toast-button-margin-end:auto;--toast-close-button-start:unset;--toast-close-button-end:0;--toast-close-button-transform:translate(35%, -35%)}[data-sonner-toaster]{position:fixed;width:var(--width);font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,Helvetica Neue,Arial,Noto Sans,sans-serif,Apple Color Emoji,Segoe UI Emoji,Segoe UI Symbol,Noto Color Emoji;--gray1:hsl(0, 0%, 99%);--gray2:hsl(0, 0%, 97.3%);--gray3:hsl(0, 0%, 95.1%);--gray4:hsl(0, 0%, 93%);--gray5:hsl(0, 0%, 90.9%);--gray6:hsl(0, 0%, 88.7%);--gray7:hsl(0, 0%, 85.8%);--gray8:hsl(0, 0%, 78%);--gray9:hsl(0, 0%, 56.1%);--gray10:hsl(0, 0%, 52.3%);--gray11:hsl(0, 0%, 43.5%);--gray12:hsl(0, 0%, 9%);--border-radius:8px;box-sizing:border-box;padding:0;margin:0;list-style:none;outline:0;z-index:999999999;transition:transform .4s ease}@media (hover:none) and (pointer:coarse){[data-sonner-toaster][data-lifted=true]{transform:none}}[data-sonner-toaster][data-x-position=right]{right:var(--offset-right)}[data-sonner-toaster][data-x-position=left]{left:var(--offset-left)}[data-sonner-toaster][data-x-position=center]{left:50%;transform:translateX(-50%)}[data-sonner-toaster][data-y-position=top]{top:var(--offset-top)}[data-sonner-toaster][data-y-position=bottom]{bottom:var(--offset-bottom)}[data-sonner-toast]{--y:translateY(100%);--lift-amount:calc(var(--lift) * var(--gap));z-index:var(--z-index);position:absolute;opacity:0;transform:var(--y);touch-action:none;transition:transform .4s,opacity .4s,height .4s,box-shadow .2s;box-sizing:border-box;outline:0;overflow-wrap:anywhere}[data-sonner-toast][data-styled=true]{padding:16px;background:var(--normal-bg);border:1px solid var(--normal-border);color:var(--normal-text);border-radius:var(--border-radius);box-shadow:0 4px 12px rgba(0,0,0,.1);width:var(--width);font-size:13px;display:flex;align-items:center;gap:6px}[data-sonner-toast]:focus-visible{box-shadow:0 4px 12px rgba(0,0,0,.1),0 0 0 2px rgba(0,0,0,.2)}[data-sonner-toast][data-y-position=top]{top:0;--y:translateY(-100%);--lift:1;--lift-amount:calc(1 * var(--gap))}[data-sonner-toast][data-y-position=bottom]{bottom:0;--y:translateY(100%);--lift:-1;--lift-amount:calc(var(--lift) * var(--gap))}[data-sonner-toast][data-styled=true] [data-description]{font-weight:400;line-height:1.4;color:#3f3f3f}[data-rich-colors=true][data-sonner-toast][data-styled=true] [data-description]{color:inherit}[data-sonner-toaster][data-sonner-theme=dark] [data-description]{color:#e8e8e8}[data-sonner-toast][data-styled=true] [data-title]{font-weight:500;line-height:1.5;color:inherit}[data-sonner-toast][data-styled=true] [data-icon]{display:flex;height:16px;width:16px;position:relative;justify-content:flex-start;align-items:center;flex-shrink:0;margin-left:var(--toast-icon-margin-start);margin-right:var(--toast-icon-margin-end)}[data-sonner-toast][data-promise=true] [data-icon]>svg{opacity:0;transform:scale(.8);transform-origin:center;animation:sonner-fade-in .3s ease forwards}[data-sonner-toast][data-styled=true] [data-icon]>*{flex-shrink:0}[data-sonner-toast][data-styled=true] [data-icon] svg{margin-left:var(--toast-svg-margin-start);margin-right:var(--toast-svg-margin-end)}[data-sonner-toast][data-styled=true] [data-content]{display:flex;flex-direction:column;gap:2px}[data-sonner-toast][data-styled=true] [data-button]{border-radius:4px;padding-left:8px;padding-right:8px;height:24px;font-size:12px;color:var(--normal-bg);background:var(--normal-text);margin-left:var(--toast-button-margin-start);margin-right:var(--toast-button-margin-end);border:none;font-weight:500;cursor:pointer;outline:0;display:flex;align-items:center;flex-shrink:0;transition:opacity .4s,box-shadow .2s}[data-sonner-toast][data-styled=true] [data-button]:focus-visible{box-shadow:0 0 0 2px rgba(0,0,0,.4)}[data-sonner-toast][data-styled=true] [data-button]:first-of-type{margin-left:var(--toast-button-margin-start);margin-right:var(--toast-button-margin-end)}[data-sonner-toast][data-styled=true] [data-cancel]{color:var(--normal-text);background:rgba(0,0,0,.08)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast][data-styled=true] [data-cancel]{background:rgba(255,255,255,.3)}[data-sonner-toast][data-styled=true] [data-close-button]{position:absolute;left:var(--toast-close-button-start);right:var(--toast-close-button-end);top:0;height:20px;width:20px;display:flex;justify-content:center;align-items:center;padding:0;color:var(--gray12);background:var(--normal-bg);border:1px solid var(--gray4);transform:var(--toast-close-button-transform);border-radius:50%;cursor:pointer;z-index:1;transition:opacity .1s,background .2s,border-color .2s}[data-sonner-toast][data-styled=true] [data-close-button]:focus-visible{box-shadow:0 4px 12px rgba(0,0,0,.1),0 0 0 2px rgba(0,0,0,.2)}[data-sonner-toast][data-styled=true] [data-disabled=true]{cursor:not-allowed}[data-sonner-toast][data-styled=true]:hover [data-close-button]:hover{background:var(--gray2);border-color:var(--gray5)}[data-sonner-toast][data-swiping=true]::before{content:'';position:absolute;left:-100%;right:-100%;height:100%;z-index:-1}[data-sonner-toast][data-y-position=top][data-swiping=true]::before{bottom:50%;transform:scaleY(3) translateY(50%)}[data-sonner-toast][data-y-position=bottom][data-swiping=true]::before{top:50%;transform:scaleY(3) translateY(-50%)}[data-sonner-toast][data-swiping=false][data-removed=true]::before{content:'';position:absolute;inset:0;transform:scaleY(2)}[data-sonner-toast][data-expanded=true]::after{content:'';position:absolute;left:0;height:calc(var(--gap) + 1px);bottom:100%;width:100%}[data-sonner-toast][data-mounted=true]{--y:translateY(0);opacity:1}[data-sonner-toast][data-expanded=false][data-front=false]{--scale:var(--toasts-before) * 0.05 + 1;--y:translateY(calc(var(--lift-amount) * var(--toasts-before))) scale(calc(-1 * var(--scale)));height:var(--front-toast-height)}[data-sonner-toast]>*{transition:opacity .4s}[data-sonner-toast][data-x-position=right]{right:0}[data-sonner-toast][data-x-position=left]{left:0}[data-sonner-toast][data-expanded=false][data-front=false][data-styled=true]>*{opacity:0}[data-sonner-toast][data-visible=false]{opacity:0;pointer-events:none}[data-sonner-toast][data-mounted=true][data-expanded=true]{--y:translateY(calc(var(--lift) * var(--offset)));height:var(--initial-height)}[data-sonner-toast][data-removed=true][data-front=true][data-swipe-out=false]{--y:translateY(calc(var(--lift) * -100%));opacity:0}[data-sonner-toast][data-removed=true][data-front=false][data-swipe-out=false][data-expanded=true]{--y:translateY(calc(var(--lift) * var(--offset) + var(--lift) * -100%));opacity:0}[data-sonner-toast][data-removed=true][data-front=false][data-swipe-out=false][data-expanded=false]{--y:translateY(40%);opacity:0;transition:transform .5s,opacity .2s}[data-sonner-toast][data-removed=true][data-front=false]::before{height:calc(var(--initial-height) + 20%)}[data-sonner-toast][data-swiping=true]{transform:var(--y) translateY(var(--swipe-amount-y,0)) translateX(var(--swipe-amount-x,0));transition:none}[data-sonner-toast][data-swiped=true]{user-select:none}[data-sonner-toast][data-swipe-out=true][data-y-position=bottom],[data-sonner-toast][data-swipe-out=true][data-y-position=top]{animation-duration:.2s;animation-timing-function:ease-out;animation-fill-mode:forwards}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=left]{animation-name:swipe-out-left}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=right]{animation-name:swipe-out-right}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=up]{animation-name:swipe-out-up}[data-sonner-toast][data-swipe-out=true][data-swipe-direction=down]{animation-name:swipe-out-down}@keyframes swipe-out-left{from{transform:var(--y) translateX(var(--swipe-amount-x));opacity:1}to{transform:var(--y) translateX(calc(var(--swipe-amount-x) - 100%));opacity:0}}@keyframes swipe-out-right{from{transform:var(--y) translateX(var(--swipe-amount-x));opacity:1}to{transform:var(--y) translateX(calc(var(--swipe-amount-x) + 100%));opacity:0}}@keyframes swipe-out-up{from{transform:var(--y) translateY(var(--swipe-amount-y));opacity:1}to{transform:var(--y) translateY(calc(var(--swipe-amount-y) - 100%));opacity:0}}@keyframes swipe-out-down{from{transform:var(--y) translateY(var(--swipe-amount-y));opacity:1}to{transform:var(--y) translateY(calc(var(--swipe-amount-y) + 100%));opacity:0}}@media (max-width:600px){[data-sonner-toaster]{position:fixed;right:var(--mobile-offset-right);left:var(--mobile-offset-left);width:100%}[data-sonner-toaster][dir=rtl]{left:calc(var(--mobile-offset-left) * -1)}[data-sonner-toaster] [data-sonner-toast]{left:0;right:0;width:calc(100% - var(--mobile-offset-left) * 2)}[data-sonner-toaster][data-x-position=left]{left:var(--mobile-offset-left)}[data-sonner-toaster][data-y-position=bottom]{bottom:var(--mobile-offset-bottom)}[data-sonner-toaster][data-y-position=top]{top:var(--mobile-offset-top)}[data-sonner-toaster][data-x-position=center]{left:var(--mobile-offset-left);right:var(--mobile-offset-right);transform:none}}[data-sonner-toaster][data-sonner-theme=light]{--normal-bg:#fff;--normal-border:var(--gray4);--normal-text:var(--gray12);--success-bg:hsl(143, 85%, 96%);--success-border:hsl(145, 92%, 87%);--success-text:hsl(140, 100%, 27%);--info-bg:hsl(208, 100%, 97%);--info-border:hsl(221, 91%, 93%);--info-text:hsl(210, 92%, 45%);--warning-bg:hsl(49, 100%, 97%);--warning-border:hsl(49, 91%, 84%);--warning-text:hsl(31, 92%, 45%);--error-bg:hsl(359, 100%, 97%);--error-border:hsl(359, 100%, 94%);--error-text:hsl(360, 100%, 45%)}[data-sonner-toaster][data-sonner-theme=light] [data-sonner-toast][data-invert=true]{--normal-bg:#000;--normal-border:hsl(0, 0%, 20%);--normal-text:var(--gray1)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast][data-invert=true]{--normal-bg:#fff;--normal-border:var(--gray3);--normal-text:var(--gray12)}[data-sonner-toaster][data-sonner-theme=dark]{--normal-bg:#000;--normal-bg-hover:hsl(0, 0%, 12%);--normal-border:hsl(0, 0%, 20%);--normal-border-hover:hsl(0, 0%, 25%);--normal-text:var(--gray1);--success-bg:hsl(150, 100%, 6%);--success-border:hsl(147, 100%, 12%);--success-text:hsl(150, 86%, 65%);--info-bg:hsl(215, 100%, 6%);--info-border:hsl(223, 43%, 17%);--info-text:hsl(216, 87%, 65%);--warning-bg:hsl(64, 100%, 6%);--warning-border:hsl(60, 100%, 9%);--warning-text:hsl(46, 87%, 65%);--error-bg:hsl(358, 76%, 10%);--error-border:hsl(357, 89%, 16%);--error-text:hsl(358, 100%, 81%)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast] [data-close-button]{background:var(--normal-bg);border-color:var(--normal-border);color:var(--normal-text)}[data-sonner-toaster][data-sonner-theme=dark] [data-sonner-toast] [data-close-button]:hover{background:var(--normal-bg-hover);border-color:var(--normal-border-hover)}[data-rich-colors=true][data-sonner-toast][data-type=success]{background:var(--success-bg);border-color:var(--success-border);color:var(--success-text)}[data-rich-colors=true][data-sonner-toast][data-type=success] [data-close-button]{background:var(--success-bg);border-color:var(--success-border);color:var(--success-text)}[data-rich-colors=true][data-sonner-toast][data-type=info]{background:var(--info-bg);border-color:var(--info-border);color:var(--info-text)}[data-rich-colors=true][data-sonner-toast][data-type=info] [data-close-button]{background:var(--info-bg);border-color:var(--info-border);color:var(--info-text)}[data-rich-colors=true][data-sonner-toast][data-type=warning]{background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text)}[data-rich-colors=true][data-sonner-toast][data-type=warning] [data-close-button]{background:var(--warning-bg);border-color:var(--warning-border);color:var(--warning-text)}[data-rich-colors=true][data-sonner-toast][data-type=error]{background:var(--error-bg);border-color:var(--error-border);color:var(--error-text)}[data-rich-colors=true][data-sonner-toast][data-type=error] [data-close-button]{background:var(--error-bg);border-color:var(--error-border);color:var(--error-text)}.sonner-loading-wrapper{--size:16px;height:var(--size);width:var(--size);position:absolute;inset:0;z-index:10}.sonner-loading-wrapper[data-visible=false]{transform-origin:center;animation:sonner-fade-out .2s ease forwards}.sonner-spinner{position:relative;top:50%;left:50%;height:var(--size);width:var(--size)}.sonner-loading-bar{animation:sonner-spin 1.2s linear infinite;background:var(--gray11);border-radius:6px;height:8%;left:-10%;position:absolute;top:-3.9%;width:24%}.sonner-loading-bar:first-child{animation-delay:-1.2s;transform:rotate(.0001deg) translate(146%)}.sonner-loading-bar:nth-child(2){animation-delay:-1.1s;transform:rotate(30deg) translate(146%)}.sonner-loading-bar:nth-child(3){animation-delay:-1s;transform:rotate(60deg) translate(146%)}.sonner-loading-bar:nth-child(4){animation-delay:-.9s;transform:rotate(90deg) translate(146%)}.sonner-loading-bar:nth-child(5){animation-delay:-.8s;transform:rotate(120deg) translate(146%)}.sonner-loading-bar:nth-child(6){animation-delay:-.7s;transform:rotate(150deg) translate(146%)}.sonner-loading-bar:nth-child(7){animation-delay:-.6s;transform:rotate(180deg) translate(146%)}.sonner-loading-bar:nth-child(8){animation-delay:-.5s;transform:rotate(210deg) translate(146%)}.sonner-loading-bar:nth-child(9){animation-delay:-.4s;transform:rotate(240deg) translate(146%)}.sonner-loading-bar:nth-child(10){animation-delay:-.3s;transform:rotate(270deg) translate(146%)}.sonner-loading-bar:nth-child(11){animation-delay:-.2s;transform:rotate(300deg) translate(146%)}.sonner-loading-bar:nth-child(12){animation-delay:-.1s;transform:rotate(330deg) translate(146%)}@keyframes sonner-fade-in{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}@keyframes sonner-fade-out{0%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.8)}}@keyframes sonner-spin{0%{opacity:1}100%{opacity:.15}}@media (prefers-reduced-motion){.sonner-loading-bar,[data-sonner-toast],[data-sonner-toast]>*{transition:none!important;animation:none!important}}.sonner-loader{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);transform-origin:center;transition:opacity .2s,transform .2s}.sonner-loader[data-visible=false]{opacity:0;transform:scale(.8) translate(-50%,-50%)}</style>
 <style id="starry-screen-layout" media="screen">
+.sheet-materials { display: grid; gap: 7px; margin-bottom: 14px; min-width: 0; }
+  .sheet-materials details, .sheet-recipe-source {
+    padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px; background: var(--card);
+  }
+  .sheet-materials summary { cursor: pointer; font-weight: 650; overflow-wrap: anywhere; }
+  .sheet-materials a, .sheet-recipe-source a { color: var(--primary-dark); }
+  .sheet-material-table { margin-top: 8px; overflow: auto; max-height: 360px; }
+  .sheet-material-table table { border-collapse: collapse; width: 100%; font-size: 13px; }
+  .sheet-material-table :is(th, td) { padding: 6px; border-bottom: 1px solid var(--border); text-align: left; }
+  .sheet-material-table th { position: sticky; top: 0; background: var(--primary-light); }
+  .sheet-ingredient-note { display: block; margin-top: 3px; color: #59656d; }
+  .sheet-recipe-source { grid-column: 1 / -1; }
+
   .brand-switcher { display: flex; flex-wrap: wrap; gap: 5px; padding-bottom: 9px; }
   .brand-switcher a {
     display: inline-flex; align-items: center; min-height: 34px; padding: 5px 10px;
@@ -1151,7 +1164,7 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     }
     #detailBody .cost-summary { align-content: center; width: 100%; }
     #detailBody > .section:has(> .ing-table) { grid-column: 1; }
-    #detailBody > .section:last-child { grid-column: 2; }
+    #detailBody > .section:last-of-type { grid-column: 2; }
   }
 
   @media (max-width: 768px) {
@@ -16049,12 +16062,16 @@ const TOP10_DEFAULT = ["b3", "b8", "b13", "b10", "b32", "b9", "b11", "b47", "b4"
 function workspaceFromUrl() {
   return location.hash.toLowerCase() === '#sweetgather' ? 'sweetgather' : 'astarry';
 }
+const SWEETGATHER_RECIPES = [{"id":"sg-245713983","name":"Katsu Curry Omu Rice","category":"sg-cat-curry","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[{"name":"SF | Egg Omu","qty":"96","unit":"g","holding":"Hot Holding","cost":""},{"name":"SF | Jap Rice","qty":"180","unit":"g","holding":"Hot Holding","cost":""},{"name":"SF | Japanese Curry","qty":"180","unit":"ml","holding":"Hot Holding","cost":""},{"name":"SF | Katsu Chicken","qty":"1","unit":"pcs","holding":"Hot Holding","cost":""}],"sheet":{"gid":245713983,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-702668882","name":"Grilled Chicken Chop","category":"sg-cat-grill","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[{"name":"SF | Grilled Chicken Chop","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Fries","qty":"","unit":"","holding":"Hot Holding","cost":""},{"name":"SF | Mix Salad","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Brown Sauce","qty":"","unit":"","holding":"Hot Holding","cost":""},{"name":"RM | Tomato Sauce","qty":"","unit":"","holding":"","cost":""}],"sheet":{"gid":702668882,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-1015882201","name":"Gepuk Series","category":"sg-cat-uncategorized","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[{"name":"SF | Deep Fried Chicken Chop","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Gepuk Sos Kacang","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Gepuk Sambal","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Rice","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Fried Taohu","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Fried Tempe","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Fried Cabage","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Fried Egg","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Timun","qty":"","unit":"","holding":"","cost":""},{"name":"RM | ABC Sauce","qty":"","unit":"","holding":"","cost":""}],"sheet":{"gid":1015882201,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-623130016","name":"Aglio Olio Chicken Chop","category":"sg-cat-pasta","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[],"sheet":{"gid":623130016,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-796100347","name":"Salmon Ochazuke","category":"sg-cat-uncategorized","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[],"sheet":{"gid":796100347,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-1419714399","name":"Butter Milk Chicken Rice","category":"sg-cat-uncategorized","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[{"name":"SF | Fried Chicken Boneless Leg","qty":"","unit":"","holding":"","cost":""},{"name":"SF | ButterMilk Sauce","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Rice","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Mix Salad","qty":"","unit":"","holding":"","cost":""}],"sheet":{"gid":1419714399,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-1504085173","name":"Carbonara","category":"sg-cat-pasta","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[{"name":"SF | Spaghetti","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Carbonara Sauce","qty":"","unit":"","holding":"","cost":""},{"name":"SF | Mushroom Powder","qty":"","unit":"","holding":"","cost":""},{"name":"RM | Chicken Stock","qty":"","unit":"","holding":"","cost":""},{"name":"RM | Salt","qty":"","unit":"","holding":"","cost":""}],"sheet":{"gid":1504085173,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-277719748","name":"Teriyaki Chicken Curry OmuRice","category":"sg-cat-curry","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[],"sheet":{"gid":277719748,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-893070775","name":"Aglio Olio Chicken Breast","category":"sg-cat-pasta","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[],"sheet":{"gid":893070775,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-1520742305","name":"Chicken Bolognese","category":"sg-cat-pasta","icon":"🍽️","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[],"sheet":{"gid":1520742305,"prep":false,"yieldUnit":"","totalTime":"","notes":[]}},{"id":"sg-1667464215","name":"Jap Rice","category":"sg-cat-preparation","icon":"🥣","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[{"name":"Jap Rice","qty":"","unit":"","holding":"","cost":""},{"name":"Water","qty":"","unit":"ml","holding":"","cost":""}],"sheet":{"gid":1667464215,"prep":true,"yieldUnit":"g","totalTime":"","notes":[]}},{"id":"sg-2116153382","name":"Egg Omu","category":"sg-cat-preparation","icon":"🥣","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[{"name":"Egg Omu","qty":"","unit":"","holding":"","cost":""}],"sheet":{"gid":2116153382,"prep":true,"yieldUnit":"pcs","totalTime":"","notes":[]}},{"id":"sg-1294344360","name":"Katsu Chicken","category":"sg-cat-preparation","icon":"🥣","yield":1,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[{"name":"Egg","qty":"","unit":"g","holding":"","cost":""},{"name":"Panko","qty":"","unit":"g","holding":"","cost":""},{"name":"Flour","qty":"","unit":"g","holding":"","cost":""},{"name":"Chicken Breast","qty":"","unit":"pcs","holding":"","cost":""}],"sheet":{"gid":1294344360,"prep":true,"yieldUnit":"pcs","totalTime":"","notes":[]}},{"id":"sg-1191390984","name":"Jap Curry Sauce","category":"sg-cat-preparation","icon":"🥣","yield":180,"prepTime":null,"cookTime":null,"coverImage":"","steps":[],"ingredients":[{"name":"Curry Paste","qty":"","unit":"g","holding":"","cost":""},{"name":"Carrot","qty":"","unit":"g","holding":"","cost":""},{"name":"Potato","qty":"","unit":"g","holding":"","cost":""},{"name":"Onion","qty":"","unit":"g","holding":"","cost":""},{"name":"Water","qty":"","unit":"ml","holding":"","cost":""}],"sheet":{"gid":1191390984,"prep":true,"yieldUnit":"ml","totalTime":"","notes":[]}}];
+const SWEETGATHER_CATEGORIES = [{"id":"top10","name":"Top 20","icon":"⭐"},{"id":"all","name":"All","icon":"🍽️"},{"id":"sg-cat-curry","name":"Curry","icon":"🍽️"},{"id":"sg-cat-grill","name":"Grill","icon":"🍽️"},{"id":"sg-cat-uncategorized","name":"Uncategorized","icon":"🍽️"},{"id":"sg-cat-pasta","name":"Pasta","icon":"🍽️"},{"id":"sg-cat-preparation","name":"Preparation","icon":"🥣"}];
+const SWEETGATHER_TOP = ["sg-245713983","sg-702668882","sg-1015882201","sg-623130016","sg-796100347","sg-1419714399","sg-1504085173","sg-277719748","sg-893070775","sg-1520742305"];
+const SWEETGATHER_MATERIALS = [{"title":"Raw Materials","gid":2005,"headers":["Ingredient Name","Unit","Pack Qty","Pack Price (RM)","Cost / Unit (RM)","Category","Storage","Food Status","Supplier / Notes"],"items":[["Cabage"],["Carrot","g",null,null,null,"VEG - Vegetables \u0026 Mushrooms","Chiller - Raw","Raw"],["Cherry Tomat"],["Chicken Breast","pcs",null,null,null,"MET - Meat","Chiller - Raw","Raw"],["Chicken Chop Marinated Sauce"],["Chicken Chop Marinated Sauce"],["Chicken Stock"],["Curry Paste","g",null,null,null,"SAU - Sauces \u0026 Condiments","Dry Storage","Raw"],["Egg","g",null,null,null,"EGG - Eggs","Dry Storage","Raw"],["Flour","g",null,null,null,"FLR - Flour \u0026 Starch","Dry Storage","Marinated"],["Fries (Uncooked)"],["Lp Sauce"],["Omu Egg Sauce","g",null,null,null,"EGG - Eggs","Chiller - Raw","Prepared - Uncooked"],["Onion","g",null,null,null,"VEG - Vegetables \u0026 Mushrooms","Chiller - Raw","Raw"],["Panda Oyter Sauce"],["Panko","g",null,null,null,"FLR - Flour \u0026 Starch","Dry Storage","Marinated"],["Potato","g",null,null,null,"VEG - Vegetables \u0026 Mushrooms","Chiller - Raw","Raw"],["Rice","g",null,null,null,"GRN - Rice, Pasta \u0026 Grains","Dry Storage","Prepared - Uncooked"],["Salt"],["Shitake Mushroom"],["Spaghetti (Uncooked)"],["Sugar","g"],["Tauhu"],["Tempe"],["Water","ml",null,null,null,"OTH - Others","Other","Raw"],["Jap Rice"],["Tomato Sauce"],["ABC Sauce"]]},{"title":"Semi-Finished","gid":2006,"headers":["Component Name","Unit","Reference Qty","Manual Cost (RM)","Cost / Unit (RM)","Category","Storage / Holding","Food Status","Prep Recipe Tab","Notes"],"items":[["Aglio Olio Powder"],["Black Pepper Sauce",null,null,null,null,null,"Hot Holding","Fully Cooked"],["Brown Sauce",null,null,null,null,null,"Hot Holding","Fully Cooked"],["ButterMilk Sauce"],["Carbonara Sauce"],["Deep Fried Chicken Chop"],["Egg Omu","g","96",null,null,"EGG - Eggs","Hot Holding","Fully Cooked"],["Fried Cabage"],["Fried Chicken Boneless Leg"],["Fried Egg"],["Fried Taohu"],["Fried Tempe"],["Fries",null,null,null,null,null,"Hot Holding","Fully Cooked"],["Gepuk Sambal"],["Gepuk Sos Kacang"],["Grilled Chicken Chop"],["Jap Rice","g","180",null,null,"GRN - Rice, Pasta \u0026 Grains","Hot Holding","Fully Cooked"],["Japanese Curry","ml","180",null,null,"SAU - Sauces \u0026 Condiments","Hot Holding","Fully Cooked"],["Katsu Chicken","pcs","1",null,null,"MET - Meat","Hot Holding","Fully Cooked"],["Mix Salad"],["Mushroom Powder"],["Rice"],["Spaghetti"],["Timun"]]}];
 const workspace = workspaceFromUrl();
 const isSweetGather = workspace === 'sweetgather';
 const workspaceTitle = isSweetGather ? 'SweetGather Recipe Sop' : 'Astarry Recipe Sop';
-const BUILTIN_RECIPES = isSweetGather ? [] : ASTARRY_RECIPES;
+const BUILTIN_RECIPES = isSweetGather ? SWEETGATHER_RECIPES : ASTARRY_RECIPES;
 const BUILTIN_CATEGORIES = isSweetGather
-  ? ASTARRY_CATEGORIES.filter(category => category.id === 'all' || category.id === 'top10')
+  ? SWEETGATHER_CATEGORIES
   : ASTARRY_CATEGORIES;
 const STORAGE_KEY = isSweetGather ? 'sweetgather_recipe_sop_store_v1' : 'recipe_sop_store_v3';
 
@@ -16141,7 +16158,11 @@ function normalizeStore(s) {
   if (!Array.isArray(st.categories)) st.categories = [];
   if (!Array.isArray(st.units)) st.units = [];
   if (!Array.isArray(st.deletedRecipes)) st.deletedRecipes = [];
-  if (!Array.isArray(st.top10)) st.top10 = isSweetGather ? [] : TOP10_DEFAULT.slice();
+  if (!Array.isArray(st.top10)) st.top10 = (isSweetGather ? SWEETGATHER_TOP : TOP10_DEFAULT).slice();
+  if (isSweetGather && !st.sheetSeedVersion) {
+    if (!st.top10.length) st.top10 = SWEETGATHER_TOP.slice();
+    st.sheetSeedVersion = 1;
+  }
   return st;
 }
 
@@ -16233,8 +16254,8 @@ function toggleTop10(id) {
     ids = ids.filter(x => x !== id);
     showToast('Removed from Top 10.', 'success', 2500);
   } else {
-    if (ids.length >= 10) {
-      showToast('Top 10 is full (10 items). Remove one first.', 'error', 4000);
+    if (ids.length >= (isSweetGather ? 20 : 10)) {
+      showToast(isSweetGather ? 'Top 20 is full. Remove one first.' : 'Top 10 is full (10 items). Remove one first.', 'error', 4000);
       return;
     }
     ids.push(id);
@@ -16263,7 +16284,7 @@ function renderCategories() {
   cats.forEach(cat => {
     const count = cat.id === 'all' ? allRecipes.length : (cat.id === 'top10' ? top10Count : allRecipes.filter(r => r.category === cat.id).length);
     const isCustom = store.categories.find(c => c.id === cat.id);
-    const displayName = isCustom ? cat.name : (catTranslations[currentLang]?.[cat.id] || cat.name);
+    const displayName = isSweetGather && cat.id === 'top10' ? 'Top 20' : isCustom ? cat.name : (catTranslations[currentLang]?.[cat.id] || cat.name);
     html += `<button class="cat-btn ${currentCategory === cat.id ? 'active' : ''} ${isCustom ? 'custom-cat' : ''} ${cat.id === 'top10' ? 'top10-cat' : ''}" onclick="setCategory('${cat.id}')">
       ${cat.icon} ${displayName} <span class="count">${count}</span>
     </button>`;
@@ -16332,7 +16353,7 @@ function renderGrid() {
         <div class="card-title">${translateRecipeName(r.name)}</div>
         ${getRecipeSeasons(r).length ? `<div class="season-chips">${getRecipeSeasons(r).map(seasonChipHtml).join('')}</div>` : ''}
         <div class="card-meta">
-          <span>⏱️ ${r.prepTime + r.cookTime}${t('min')}</span>
+          <span>⏱️ ${r.sheet ? (r.sheet.totalTime ? r.sheet.totalTime + ' ' + t('min') : '—') : (r.prepTime + r.cookTime) + t('min')}</span>
           <span>🍽️ ${r.ingredients.length} ${t('items')}</span>
           <span>📝 ${r.steps.length} ${t('steps')}</span>
           ${r.video ? '<span title="Recipe video">🎬</span>' : ''}
@@ -16496,6 +16517,7 @@ function openDetail(id) {
   html += `</div>`;
   
   body.innerHTML = html;
+  if (r.sheet) renderSweetGatherDetail(r, body);
   
   // Calculate and display costs
   const recipeTotalCost = calculateRecipeCost(r);
@@ -16505,6 +16527,7 @@ function openDetail(id) {
   const perServingEl = document.getElementById('costPerServing');
   if (perServingEl) perServingEl.textContent = 'RM ' + (recipeTotalCost / servings).toFixed(2);
   
+  if (r.sheet) markSweetGatherMissingCosts(r, body);
   document.getElementById('detailModal').classList.add('show');
   document.body.classList.add('modal-open');
 }
@@ -16530,7 +16553,7 @@ function changeServings(delta) {
   if (currentRecipe) {
     const baseCost = calculateRecipeCost(currentRecipe);
     const baseServings = currentRecipe.yield || 1;
-    const newServings = currentServings || baseServings;
+    const newServings = val;
     const scale = newServings / baseServings;
     const newTotal = baseCost * scale;
     const totalEl = document.getElementById('totalCost');
@@ -16545,13 +16568,15 @@ function changeServings(delta) {
       const qtyEl = row.querySelector('.ing-qty');
       const subtotalEl = row.querySelector('.ing-subtotal');
       if (qtyEl && subtotalEl) {
-        const baseQty = parseFloat(qtyEl.getAttribute('data-base-qty')) || 0;
+        const baseQty = parseFloat(qtyEl.getAttribute('data-base-qty'));
+        if (Number.isNaN(baseQty)) return;
         const cost = parseFloat(qtyEl.getAttribute('data-cost')) || 0;
         const newQty = baseQty * scale;
         qtyEl.textContent = newQty % 1 === 0 ? newQty.toString() : newQty.toFixed(2);
-        subtotalEl.textContent = (newQty * cost).toFixed(2);
+        subtotalEl.textContent = (currentRecipe.sheet ? cost * scale : newQty * cost).toFixed(2);
       }
     });
+    if (currentRecipe.sheet) markSweetGatherMissingCosts(currentRecipe, document.getElementById('detailBody'));
   }
 }
 
@@ -16618,7 +16643,7 @@ function printSOP() {
     <body>
       ${r.coverImage ? `<div class="print-cover"><img src="${r.coverImage}" alt="${r.name}"></div>` : ''}
       <div class="print-title">${r.name}</div>
-      <div class="print-subtitle">${getCategoryName(r.category)} • ${getRecipeSeasons(r).length ? 'Season: ' + seasonPlainText(r) + ' • ' : ''}${r.yield} serving(s)</div>
+      <div class="print-subtitle">${getCategoryName(r.category)} • ${getRecipeSeasons(r).length ? 'Season: ' + seasonPlainText(r) + ' • ' : ''}${r.yield ?? '—'} ${r.sheet?.prep ? r.sheet.yieldUnit : 'serving(s)'}</div>
       ${r.video ? `<div class="print-video"><div class="print-video-qr">${qrSvg}</div><div class="print-video-text">🎬 Video<br><span>${r.video}</span></div></div>` : ''}
       
       <div class="print-section">
@@ -18011,7 +18036,108 @@ function restoreData(event) {
   reader.readAsText(file);
 }
 
+function sweetGatherSheetLink(gid, label) {
+  const link = document.createElement('a');
+  const source = new URL(document.getElementById('sweetGatherSource').href);
+  source.hash = 'gid=' + gid;
+  link.href = source.href;
+  link.target = '_blank';
+  link.rel = 'noopener noreferrer';
+  link.textContent = label + ' ↗';
+  return link;
+}
+
+function renderSweetGatherDetail(recipe, body) {
+  const zh = currentLang === 'zh';
+  const missing = zh ? '待补' : 'Not entered';
+  const summary = body.querySelector('.cost-summary');
+  const zone = summary.querySelector('.servings-control');
+  if (!recipe.yield) zone.textContent = (zh ? '份量：' : 'Yield: ') + missing;
+  if (recipe.sheet.prep) {
+    const amount = [recipe.yield, recipe.sheet.yieldUnit].filter(Boolean).join(' ') || missing;
+    zone.textContent = (zh ? '批次产量：' : 'Batch yield: ') + amount;
+    document.getElementById('detailSubtitle').textContent = getCategoryName(recipe.category) + ' · ' + amount;
+  }
+  if (!recipe.prepTime && !recipe.cookTime) {
+    const times = summary.querySelectorAll('.cost-item');
+    times[0].querySelector('.label').textContent = zh ? '总时间' : 'Total time';
+    times[0].querySelector('.value').textContent = recipe.sheet.totalTime ? recipe.sheet.totalTime + ' ' + t('min') : missing;
+    times[1].hidden = true;
+  }
+  body.querySelectorAll('#ingTableBody tr').forEach((row, index) => {
+    const ingredient = recipe.ingredients[index];
+    if (!ingredient.qty) row.cells[0].textContent = '—';
+    if (!ingredient.unit) row.cells[1].textContent = '—';
+    if (ingredient.holding) {
+      const note = document.createElement('small');
+      note.className = 'sheet-ingredient-note';
+      note.textContent = ingredient.holding;
+      row.cells[2].append(note);
+    }
+  });
+  const sections = body.querySelectorAll(':scope > .section');
+  const stepSection = sections[sections.length - 1];
+  if (!recipe.steps.length) {
+    const pending = document.createElement('p');
+    pending.textContent = zh ? '原表尚未填写制作步骤。' : 'Cooking steps have not been entered in the source sheet.';
+    stepSection.append(pending);
+  }
+  const source = document.createElement('aside');
+  source.className = 'sheet-recipe-source';
+  for (const text of recipe.sheet.notes) {
+    const paragraph = document.createElement('p');
+    paragraph.textContent = text;
+    source.append(paragraph);
+  }
+  source.append(sweetGatherSheetLink(recipe.sheet.gid, zh ? '打开原始工作表' : 'Open original worksheet'));
+  body.append(source);
+}
+
+function markSweetGatherMissingCosts(recipe, body) {
+  body.querySelectorAll('#ingTableBody tr').forEach((row, index) => {
+    if (recipe.ingredients[index].cost == null || recipe.ingredients[index].cost === '') {
+      row.querySelector('.ing-cost').textContent = '—';
+      row.querySelector('.ing-subtotal').textContent = '—';
+    }
+  });
+  if (!recipe.ingredients.length || recipe.ingredients.some(ingredient => ingredient.cost == null || ingredient.cost === '')) {
+    body.querySelectorAll('#totalCost, #costPerServing, #detailTotalCost').forEach(cell => { cell.textContent = '—'; });
+  }
+}
+
+function renderSweetGatherMaterials() {
+  const directory = document.createElement('div');
+  directory.className = 'sheet-materials';
+  for (const list of SWEETGATHER_MATERIALS) {
+    const panel = document.createElement('details');
+    const label = document.createElement('summary');
+    label.textContent = list.title + ' (' + list.items.length + ')';
+    panel.append(label, sweetGatherSheetLink(list.gid, list.title));
+    const wrap = document.createElement('div');
+    wrap.className = 'sheet-material-table';
+    const table = document.createElement('table');
+    const head = table.createTHead().insertRow();
+    list.headers.forEach(value => {
+      const cell = document.createElement('th');
+      cell.scope = 'col';
+      cell.textContent = value;
+      head.append(cell);
+    });
+    const tbody = table.createTBody();
+    for (const item of list.items) {
+      const row = tbody.insertRow();
+      list.headers.forEach((_, index) => { row.insertCell().textContent = item[index] ?? '—'; });
+    }
+    wrap.append(table);
+    panel.append(wrap);
+    directory.append(panel);
+  }
+  document.querySelector('.main').prepend(directory);
+}
+
+
 // ========== Init ==========
+if (isSweetGather) renderSweetGatherMaterials();
 renderCategories();
 renderGrid();
 </script>
