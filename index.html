@@ -1151,6 +1151,85 @@ var XLSX={};function make_xlsx_lib(a){a.version="0.18.5",a.style_version="1.2.0"
     #detailBody > .section > img { max-height: 160px !important; }
     #detailBody .ing-table th, #detailBody .ing-table td { padding-inline: 4px; }
   }
+  body { --bg: #f7f5f1; --border: #e5dfd6; }
+  .header {
+    background: var(--card);
+    color: var(--text);
+    box-shadow: none;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-inner { max-width: none; }
+  .logo-icon { background: var(--primary-light); }
+  .search-box input {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+  .search-box input:focus { box-shadow: 0 0 0 2px var(--primary); }
+  .header-actions .btn-add:not([onclick="openAddForm()"]) {
+    color: var(--text);
+    box-shadow: inset 0 0 0 1px var(--border);
+  }
+  .header-actions .btn-add:not([onclick="openAddForm()"]):hover,
+  .header-actions .btn-add:not([onclick="openAddForm()"]):focus-visible {
+    background: var(--primary-light) !important;
+  }
+  .category-inner { gap: 3px; }
+  .cat-btn, .cat-add-btn { border-radius: 7px; }
+  .cat-btn:not(.active):not(.top10-cat):not(.season-toggle) { border-color: transparent; }
+  .cat-btn:not(.active):hover, .cat-btn:not(.active):focus-visible {
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+  .grid { grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr)); }
+  .recipe-card { box-shadow: none; }
+  .recipe-card:hover { transform: none; box-shadow: var(--shadow); }
+  .card-meta { color: #59656d; }
+  .modal { border: 1px solid var(--border); }
+  .modal-footer { background: var(--card); }
+  #formModal .modal {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    max-width: 860px;
+    max-height: calc(100dvh - 48px);
+    overflow: hidden;
+  }
+  #formModal .modal-body {
+    min-height: 0;
+    overflow: auto;
+    overscroll-behavior: contain;
+    background: var(--bg);
+  }
+  #formModal .modal-body > .form-row,
+  #formModal .modal-body > .form-group {
+    margin: 0 0 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    background: var(--card);
+  }
+  #formModal .form-row > .form-group { margin-bottom: 0; min-width: 0; }
+  #formModal :is(input:not([type="file"]), select, textarea) { min-height: 38px; }
+  #formModal .cover-image-upload, #formModal .cover-image-upload > div:last-child {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+  }
+  #formModal .cover-image-upload .btn-remove-img { margin-left: 0 !important; }
+  #formModal .step-row textarea { min-height: 70px; }
+  #formModal .modal-footer button { min-height: 40px; }
+
+  @media (max-width: 768px) {
+    #formModal .modal { max-height: 100dvh; }
+    #formModal .modal-body { padding: 10px; }
+    #formModal .form-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    #formModal .form-row:has(#formName) { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 480px) {
+    .grid, #formModal .form-row { grid-template-columns: minmax(0, 1fr); }
+    #formModal .step-row :is(.step-image-preview, .step-image-placeholder) { width: 46px; height: 46px; }
+  }
 </style>
 
 
